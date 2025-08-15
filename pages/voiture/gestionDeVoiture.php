@@ -104,7 +104,8 @@ $result = $conn->query($sql);
                     <tr>
                         <td>
                             <?php if (!empty($row['image'])): ?>
-                                <img src="images/<?= htmlspecialchars($row['image']) ?>" width="120">
+                                <img src="/projetLocationVoiture/images/<?= htmlspecialchars($row['image']) ?>" width="120">
+
                             <?php else: ?>
                                 <span class="text-muted">Pas d'image</span>
                             <?php endif; ?>
