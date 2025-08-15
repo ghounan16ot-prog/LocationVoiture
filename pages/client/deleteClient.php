@@ -2,13 +2,10 @@
 if (isset($_GET['cin'])) {
     $cin = $_GET['cin'];
 
-    // Connexion
     $conn = new mysqli("localhost", "root", "", "voitures");
     if ($conn->connect_error) {
         die("Erreur de connexion: " . $conn->connect_error);
     }
-
-    // Suppression sécurisée
     $stmt = $conn->prepare("DELETE FROM clients WHERE cin = ?");
     $stmt->bind_param("s", $cin);
 
@@ -18,7 +15,6 @@ if (isset($_GET['cin'])) {
     } else {
         echo "Erreur lors de la suppression.";
     }
-
     $stmt->close();
     $conn->close();
 } else {

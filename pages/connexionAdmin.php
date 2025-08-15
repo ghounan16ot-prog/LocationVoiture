@@ -31,7 +31,6 @@
         </style>
     </head>
     <body>
-
     <div class="login-container">
         <h3 class="form-title">Connexion</h3>
         <form method="POST" action="">
@@ -52,15 +51,17 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </body>
     </html>
-<?php
-$email = $_POST["email"];
-$mdp = $_POST["password"];
-$_SERVER=["REQUEST_METHOD"] == "POST";
-if($email == "othmane@gmail.com" && $mdp == "admin1234" ){
-    header("Location: home.php");
-    exit();
-} else {
-    echo "<p style='color: red; text-align: center;'>E-mail ou mot de passe incorrect.</p>";
 
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST["email"];
+    $mdp = $_POST["password"];
+
+    if ($email === "othmane@gmail.com" && $mdp === "admin1234") {
+        header("Location: home.php");
+        exit();
+    } else {
+        echo "<p style='color: red; text-align: center;'>E-mail ou mot de passe incorrect.</p>";
+    }
 }
 ?>
