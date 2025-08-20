@@ -1,5 +1,8 @@
 <?php
 // Connexion à la base (toujours au début)
+// Todo 1: it is not the perfect solution to create the connection to db here, as you will have to create it each time u need to run an
+//  sql request to db
+// TODO 2: don't hard code the values localhost, root, voitures, as the values may change, use config files.
 $conn = new mysqli("localhost", "root", "", "voitures");
 if ($conn->connect_error) {
     die("Erreur connexion: " . $conn->connect_error);
@@ -19,6 +22,8 @@ $clients = $conn->query($sql_clients);
     <title>Dashboard Admin - Othmane Cars</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        // TODO 3: you can create a separate css file with the below content, and import it by adding the following line in the header : <link rel="stylesheet" href="style.css">
+        // this make the code clear and readable
         body {
             background-color: #ffffff;
             color: #333;

@@ -18,12 +18,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     error_log($marque);
 
 
+
+    // TODO : Need to remove this duplicate
     // Connexion
     $conn = new mysqli("localhost", "root", "", "voitures");
     if ($conn->connect_error) {
         die("Erreur connexion: " . $conn->connect_error);
     }
 
+
+    // TODO : use here mysqli Prepared Statements to prevent SQLI injection 
     // Requête corrigée
     $sql = "INSERT INTO cars (matricule , marque, modele, annee, prix, statut, image ) VALUES ('$matricule','$marque', '$modele', '$annee', '$prix', '$statut','$imageName')";
 
